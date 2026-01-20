@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game Moderno</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Selector de Personajes -->
+        <div class="character-selector" id="characterSelector">
+            <div class="selector-header">
+                <h2>¡Elige tu personaje!</h2>
+                <p>¡Colecciona ratoncitos para desbloquear nuevos personajes!</p>
+            </div>
+            <div class="characters-grid">
+                <div class="character-card" data-character="normal">
+                    <div class="character-icon">
+                        <i class="fas fa-snake"></i>
+                    </div>
+                    <h3>Serpiente Normal</h3>
+                    <p>El clásico personaje</p>
+                    <div class="character-status unlocked">✓ Desbloqueado</div>
+                </div>
+                
+                <div class="character-card" data-character="payaso">
+                    <div class="character-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h3>Serpiente Payaso</h3>
+                    <p>¡Divertida y colorida!</p>
+                    <div class="character-status locked" id="payaso-status">
+                        <span id="payaso-cost">20.000 ratoncitos</span>
+                    </div>
+                </div>
+                
+                <div class="character-card" data-character="motorista">
+                    <div class="character-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3>Serpiente Motorista</h3>
+                    <p>¡Rápida y furiosa!</p>
+                    <div class="character-status locked" id="motorista-status">
+                        <span id="motorista-cost">20.000 ratoncitos</span>
+                    </div>
+                </div>
+                
+                <div class="character-card" data-character="cavern">
+                    <div class="character-icon">
+                        <i class="fas fa-campground"></i>
+                    </div>
+                    <h3>Serpiente Caovon</h3>
+                    <p>¡De las cavernas!</p>
+                    <div class="character-status locked" id="cavern-status">
+                        <span id="cavern-cost">20.000 ratoncitos</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="selectCharacterBtn">
+                <i class="fas fa-play"></i> ¡JUGAR!
+            </button>
+        </div>
+
+        <header class="game-header">
+            <div class="logo">
+                <i class="fas fa-snake"></i>
+                <h1>Snake Aventura</h1>
+            </div>
+            <div class="game-stats">
+                <div class="stat">
+                    <i class="fas fa-coins"></i>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span id="high-score">0</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-cheese"></i>
+                    <span id="food-count">0</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-mouse"></i>
+                    <span id="total-mice">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="game-board-container">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">¡Bienvenido a Snake Aventura!</h2>
+                        <p id="overlayMessage">¡Ayuda a tu serpiente a atrapar ratoncitos!</p>
+                        <div class="character-preview" id="characterPreview">
+                            <i class="fas fa-snake"></i>
+                            <span>Serpiente Normal</span>
+                        </div>
+                        <button id="startBtn" class="btn btn-primary">
+                            <i class="fas fa-play"></i> ¡A JUGAR!
+                        </button>
+                        <button id="pauseBtn" class="btn btn-secondary" style="display: none;">
+                            <i class="fas fa-pause"></i> PAUSA
+                        </button>
+                        <button id="restartBtn" class="btn btn-danger" style="display: none;">
+                            <i class="fas fa-redo"></i> ¡OTRA VEZ!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+                <div class="mobile-controls" id="mobileControls">
+                    <div class="d-pad">
+                        <button class="d-pad-btn" data-direction="up">
+                            <i class="fas fa-chevron-up"></i>
+                        </button>
+                        <div class="d-pad-middle">
+                            <button class="d-pad-btn" data-direction="left">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="d-pad-center"></div>
+                            <button class="d-pad-btn" data-direction="right">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <button class="d-pad-btn" data-direction="down">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <div class="game-info">
+                <span id="game-status">Estado: Listo</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="touch-indicator" id="touchIndicator"></div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

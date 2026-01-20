@@ -1,0 +1,810 @@
+/* Variables CSS para temas y colores */
+:root {
+    --primary-color: #00ff88;
+    --secondary-color: #ff6b6b;
+    --accent-color: #4ecdc4;
+    --background-dark: #0a0a0a;
+    --background-light: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --border-color: #333;
+    --success-color: #00ff88;
+    --danger-color: #ff4757;
+    --warning-color: #ffa502;
+    
+    /* Colores de personajes */
+    --clown-primary: #ff69b4;
+    --clown-secondary: #ffff00;
+    --clown-accent: #00ffff;
+    
+    --biker-primary: #ff4500;
+    --biker-secondary: #1a1a1a;
+    --biker-accent: #ffd700;
+    
+    --cave-primary: #8b4513;
+    --cave-secondary: #654321;
+    --cave-accent: #ff6347;
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, #00ff88, #00d4aa);
+    --gradient-secondary: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    --gradient-dark: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    --gradient-clown: linear-gradient(135deg, #ff69b4, #ffff00, #00ffff);
+    --gradient-biker: linear-gradient(135deg, #ff4500, #1a1a1a, #ffd700);
+    --gradient-cave: linear-gradient(135deg, #8b4513, #654321, #ff6347);
+    
+    /* Sombras */
+    --shadow-glow: 0 0 20px rgba(0, 255, 136, 0.3);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --shadow-button: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
+    /* Transiciones */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--background-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Selector de Personajes */
+.character-selector {
+    background: var(--gradient-dark);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.selector-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.selector-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.selector-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.character-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.character-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.character-card:hover::before {
+    left: 100%;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.character-card.selected {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.character-card.locked {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.character-card.locked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.character-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+    animation: characterBounce 2s ease-in-out infinite;
+}
+
+/* Iconos de personajes */
+.character-card[data-character="normal"] .character-icon {
+    background: var(--gradient-primary);
+    color: var(--background-dark);
+}
+
+.character-card[data-character="payaso"] .character-icon {
+    background: var(--gradient-clown);
+    color: white;
+    animation-duration: 1s;
+}
+
+.character-card[data-character="motorista"] .character-icon {
+    background: var(--gradient-biker);
+    color: white;
+}
+
+.character-card[data-character="cavern"] .character-icon {
+    background: var(--gradient-cave);
+    color: white;
+}
+
+.character-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.character-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.character-status {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.character-status.unlocked {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.character-status.locked {
+    background: rgba(255, 107, 107, 0.2);
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+/* Animación de personajes */
+@keyframes characterBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes characterSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.1); }
+}
+
+/* Character preview in overlay */
+.character-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.character-preview i {
+    font-size: 3rem;
+    animation: characterBounce 2s ease-in-out infinite;
+}
+
+.character-preview span {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--gradient-dark);
+    border-radius: 15px;
+    box-shadow: var(--shadow-card);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    filter: drop-shadow(0 0 10px var(--primary-color));
+}
+
+.logo h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.game-stats {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition-fast);
+}
+
+.stat:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.stat i {
+    color: var(--accent-color);
+    font-size: 1.1rem;
+}
+
+.stat span {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Main content */
+.game-main {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    flex: 1;
+}
+
+.game-board-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--background-light);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 2px solid var(--border-color);
+}
+
+#gameCanvas {
+    border-radius: 10px;
+    background: #000;
+    box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.1);
+    max-width: 100%;
+    height: auto;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+    max-width: 400px;
+}
+
+.overlay-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.overlay-content p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-medium);
+    text-decoration: none;
+    margin: 0.25rem;
+    box-shadow: var(--shadow-button);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--background-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: var(--gradient-secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger-color), #ff3742);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+}
+
+/* Controles del juego */
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.control-info {
+    background: var(--gradient-dark);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.control-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.controls-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: var(--transition-fast);
+}
+
+.control-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.control-item i {
+    width: 20px;
+    color: var(--accent-color);
+}
+
+/* Controles móviles */
+.mobile-controls {
+    background: var(--gradient-dark);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.d-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.d-pad-middle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.d-pad-center {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--border-color);
+}
+
+.d-pad-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: var(--gradient-primary);
+    color: var(--background-dark);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    box-shadow: var(--shadow-button);
+}
+
+.d-pad-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.d-pad-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+.game-footer {
+    padding: 1rem;
+    background: var(--gradient-dark);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.game-info span {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+/* Indicador táctil */
+.touch-indicator {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .game-main {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .game-stats {
+        justify-content: center;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .overlay-content h2 {
+        font-size: 2rem;
+    }
+    
+    .game-board-container {
+        padding: 1rem;
+    }
+    
+    #gameCanvas {
+        width: 100% !important;
+        max-width: 350px;
+        height: auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 0.5rem;
+    }
+    
+    .game-header {
+        padding: 0.75rem;
+    }
+    
+    .stat {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .overlay-content {
+        padding: 1.5rem;
+    }
+    
+    .overlay-content h2 {
+        font-size: 1.75rem;
+    }
+}
+
+/* Animaciones de personajes */
+@keyframes characterBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes characterSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.1); }
+}
+
+@keyframes mouseSqueak {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes mouseRun {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(5px) rotate(5deg); }
+    50% { transform: translateX(0) rotate(0deg); }
+    75% { transform: translateX(-5px) rotate(-5deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes snakeWiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes clownColorChange {
+    0% { filter: hue-rotate(0deg); }
+    25% { filter: hue-rotate(90deg); }
+    50% { filter: hue-rotate(180deg); }
+    75% { filter: hue-rotate(270deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes bikerSpeed {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes cavePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px var(--primary-color); }
+    50% { box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color); }
+    100% { box-shadow: 0 0 5px var(--primary-color); }
+}
+
+.pulse {
+    animation: pulse 0.3s ease-in-out;
+}
+
+.glow {
+    animation: glow 1s ease-in-out infinite;
+}
+
+/* Estados del juego */
+.game-over .game-board-container {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 30px rgba(255, 71, 87, 0.3);
+}
+
+.game-paused .game-board-container {
+    border-color: var(--warning-color);
+    box-shadow: 0 0 30px rgba(255, 165, 2, 0.3);
+}
+
+.game-playing .game-board-container {
+    border-color: var(--success-color);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+}
+
+/* Estilos de personajes en el juego */
+.snake-normal {
+    background: var(--gradient-primary) !important;
+    animation: snakeWiggle 0.5s ease-in-out infinite;
+}
+
+.snake-clown {
+    background: var(--gradient-clown) !important;
+    animation: clownColorChange 2s linear infinite;
+    border-radius: 50% !important;
+}
+
+.snake-biker {
+    background: var(--gradient-biker) !important;
+    animation: bikerSpeed 1s ease-in-out infinite;
+    border: 2px solid var(--biker-accent) !important;
+}
+
+.snake-cavern {
+    background: var(--gradient-cave) !important;
+    animation: cavePulse 1.5s ease-in-out infinite;
+}
+
+/* Estilos de ratoncitos */
+.mouse-food {
+    position: relative;
+    animation: mouseRun 1s ease-in-out infinite;
+}
+
+.mouse-food::before {
+    content: '🐭';
+    font-size: 1.2em;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: mouseSqueak 2s ease-in-out infinite;
+}
+
+.mouse-food:hover {
+    animation: mouseRun 0.5s ease-in-out infinite;
+}
+
+/* Character preview in overlay */
+.character-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.character-preview i {
+    font-size: 3rem;
+    animation: characterBounce 2s ease-in-out infinite;
+}
+
+.character-preview span {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+.game-over .game-board-container {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 30px rgba(255, 71, 87, 0.3);
+}
+
+.game-paused .game-board-container {
+    border-color: var(--warning-color);
+    box-shadow: 0 0 30px rgba(255, 165, 2, 0.3);
+}
+
+.game-playing .game-board-container {
+    border-color: var(--success-color);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+}
+
+/* Utilidades */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
